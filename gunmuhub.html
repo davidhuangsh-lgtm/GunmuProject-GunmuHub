@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GunmuHub - Revolutionary Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">🔥 GunmuHub</h1>
+            <button id="langToggle" class="lang-btn">中文</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2 data-en="> SYSTEM INTERFACE LOADED" data-zh="> 系统接口已加载"> > SYSTEM INTERFACE LOADED</h2>
+            <p id="loadingText" data-en="Optimizing futility... 0%" data-zh="优化无效性... 0%">Optimizing futility... 0%</p>
+        </section>
+
+        <section class="features">
+            <h3 data-en="< MODULE_LIST />" data-zh="< 模块列表 />">
+                < MODULE_LIST />
+            </h3>
+
+            <div class="feature-card">
+                <h4 data-en="[0x1] BITROT ACCELERATOR" data-zh="[0x1] 比特腐烂加速器">[0x1] BITROT ACCELERATOR</h4>
+                <p data-en="Visualize data entropy in real-time. Speed up the inevitable decay of information."
+                    data-zh="实时可视化数据熵。加速信息的必然衰减。">Visualize data entropy in real-time. Speed up the inevitable decay of
+                    information.</p>
+
+                <div class="file-upload-wrapper">
+                    <label for="fileInput" class="custom-file-btn" id="fileBtnLabel"
+                        data-en="INITIALIZE_UPLOAD_PROTOCOL()"
+                        data-zh="初始化_上传_协议()">INITIALIZE_UPLOAD_PROTOCOL()</label>
+                    <input type="file" id="fileInput" accept="*/*">
+                </div>
+
+                <div id="fileCorruption" class="output-area"></div>
+            </div>
+
+            <div class="feature-card">
+                <h4 data-en="[0x2] PROCRASTINATION MINING" data-zh="[0x2] 拖延挖掘">[0x2] PROCRASTINATION MINING</h4>
+                <p data-en="Convert your idle time into absolutely nothing of value. Proof-of-Inactivity."
+                    data-zh="将您的空闲时间转化为毫无价值的东西。不活动证明。">Convert your idle time into absolutely nothing of value.
+                    Proof-of-Inactivity.</p>
+                <button id="nothingBtn" data-en="INITIATE_MINING_PROTOCOL()"
+                    data-zh="启动_挖掘_协议()">INITIATE_MINING_PROTOCOL()</button>
+                <div id="nothingLog" class="output-area"></div>
+            </div>
+
+            <div class="feature-card">
+                <h4 data-en="[0x3] AI MOOD DEGRADER" data-zh="[0x3] AI心情降级器">[0x3] AI MOOD DEGRADER</h4>
+                <p data-en="Algorithmic pessimism. Let the machine identify your optimal existential crisis."
+                    data-zh="算法悲观主义。让机器识别你最佳的存在危机。">Algorithmic pessimism. Let the machine identify your optimal
+                    existential crisis.</p>
+                <button id="moodBtn" data-en="EXECUTE_ANALYSIS()" data-zh="执行_分析()">EXECUTE_ANALYSIS()</button>
+                <div id="moodSuggestion" class="output-area"></div>
+            </div>
+
+            <div class="feature-card">
+                <h4 data-en="[0x4] BLOCKCHAIN ENTROPY" data-zh="[0x4] 区块链熵">[0x4] BLOCKCHAIN ENTROPY</h4>
+                <p data-en="Burn CPU cycles to generate a random number you could have guessed."
+                    data-zh="燃烧CPU周期来生成一个你本可以猜到的随机数。">Burn CPU cycles to generate a random number you could have
+                    guessed.</p>
+                <button id="blockchainBtn" data-en="DEPLOY_SMART_CONTRACT()"
+                    data-zh="部署_智能_合约()">DEPLOY_SMART_CONTRACT()</button>
+                <div id="blockchainProgress"></div>
+                <div id="randomResult" class="output-area"></div>
+            </div>
+
+            <div class="feature-card">
+                <h4 data-en="[0x5] QUANTUM ENCRYPTION CHAT" data-zh="[0x5] 量子加密聊天">[0x5] QUANTUM ENCRYPTION CHAT</h4>
+                <p data-en="Secure communication where even YOU don't know what you said. Maximum privacy."
+                    data-zh="这种安全通信让你自己都不知道说了什么。最大隐私。">Secure communication where even YOU don't know what you said.
+                    Maximum privacy.</p>
+                <input type="text" id="chatInput" class="chat-input" placeholder="> TYPE_MESSAGE_HERE_TO_ENCRYPT...">
+                <button id="chatSendBtn" data-en="TRANSMIT_PACKET()" data-zh="发送_数据包()">TRANSMIT_PACKET()</button>
+                <div id="chatLog" class="chat-log output-area"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p data-en="NO_SIGNAL // TERMINATED" data-zh="无信号 // 已终止">NO_SIGNAL // TERMINATED</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --neon-green: #0f0;
+    --neon-cyan: #0ff;
+    --neon-pink: #f0f;
+    --bg-color: #050505;
+    --crt-line: rgba(18, 16, 16, 0.1);
+    --terminal-bg: rgba(0, 20, 0, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background-color: var(--bg-color);
+    color: var(--neon-green);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* CRT Scanline Effect Overlay */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+/* Text Glow */
+h1,
+h2,
+h3,
+h4,
+p,
+button,
+input {
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    border-bottom: 2px solid var(--neon-green);
+    padding: 20px 0;
+    margin-bottom: 40px;
+    background: #000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.5em;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 0.99;
+        text-shadow: 0 0 5px var(--neon-green);
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.4;
+        text-shadow: none;
+    }
+}
+
+.lang-btn {
+    background: transparent;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.lang-btn:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-green);
+    text-shadow: none;
+}
+
+.hero {
+    text-align: center;
+    border: 1px solid var(--neon-green);
+    padding: 40px;
+    margin-bottom: 40px;
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.hero h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    opacity: 0.8;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+    pointer-events: none;
+    /* Prevent clicking while hidden */
+}
+
+.features.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.feature-card {
+    border: 1px solid var(--neon-green);
+    padding: 20px;
+    background: #000;
+    position: relative;
+}
+
+/* Corner markers for "tech" feel */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid var(--neon-green);
+    border-left: 2px solid var(--neon-green);
+}
+
+.feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--neon-green);
+    border-right: 2px solid var(--neon-green);
+}
+
+.feature-card h4 {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--neon-cyan);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.feature-card p {
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    line-height: 1.4;
+    color: #ccc;
+    text-shadow: none;
+}
+
+button {
+    background: #000;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 10px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-green);
+    text-shadow: none;
+}
+
+button:disabled {
+    border-color: #555;
+    color: #555;
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--neon-green);
+    color: var(--neon-green);
+    background: #111;
+    margin-bottom: 15px;
+}
+
+.output-area {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8em;
+    min-height: 100px;
+    max-height: 200px;
+    overflow-y: auto;
+    color: #0f0;
+    white-space: pre-wrap;
+    text-shadow: none;
+}
+
+#nothingLog {
+    height: 150px;
+    max-height: 150px;
+}
+
+/* Custom File Upload */
+.file-upload-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    display: none;
+    /* Hide default input */
+}
+
+.custom-file-btn {
+    display: block;
+    background: #000;
+    color: var(--neon-pink);
+    border: 1px dashed var(--neon-pink);
+    padding: 10px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    text-align: center;
+    transition: 0.2s;
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.custom-file-btn:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-pink);
+    text-shadow: none;
+}
+
+/* Quantum Chat */
+.chat-input {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 10px;
+}
+
+.chat-log {
+    height: 150px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    padding: 5px;
+    font-size: 0.8em;
+    background: #050505;
+}
+
+.chat-msg {
+    margin-bottom: 5px;
+    border-bottom: 1px solid #111;
+}
+
+/* Bitrot Specifics */
+.hex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
+    gap: 2px;
+    font-size: 10px;
+}
+
+.hex-byte {
+    transition: color 0.1s;
+}
+
+.corrupted {
+    color: red;
+    font-weight: bold;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-green);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #333;
+    margin-top: 50px;
+    color: #555;
+    text-shadow: none;
+    font-size: 0.8em;
+}
+
+/* Animations */
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
